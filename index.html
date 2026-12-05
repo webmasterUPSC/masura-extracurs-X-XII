@@ -707,7 +707,7 @@
         <div style="font-size:0.86rem; font-weight:700;">
           Link public pagină (pentru scanarea codurilor QR de pe telefon):
         </div>
-        <input id="baseUrlInput" type="text" placeholder="Ex.: https://utilizator.github.io/ia-extracurricular/" oninput="rebuildAllQRs()" />
+        <input id="baseUrlInput" type="text" placeholder="Ex.: https://webmasterupsc.github.io/masura-extracurs-X-XII/" oninput="rebuildAllQRs()" />
         <button class="btn btn-sm" onclick="detectCurrentUrl()">Detectează URL</button>
       </div>
     </section>
@@ -868,287 +868,25 @@
 
   <script>
     /* =====================================================================
-       ENCODER QR COMPLET (ISO/IEC 18004, Version 1-6, Byte Mode, Reed-Solomon)
+       GENERATOR QR STANDARD (USOR DE CITIT DE CAMERA TELEFONULUI)
        ===================================================================== */
     const QRCodeGen = (() => {
-      const EXP = new Uint8Array(256);
-      const LOG = new Uint8Array(256);
-      let x = 1;
-      for (let i = 0; i < 255; i++) {
-        EXP[i] = x;
-        LOG[x] = i;
-        x <<= 1;
-        if (x & 0x100) x ^= 0x11d;
-      }
-      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
-
-      function gfMul(a, b) {
-        return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
-      }
-
-      function polyMul(p, q) {
-        const res = new Uint8Array(p.length + q.length - 1);
-        for (let i = 0; i < p.length; i++) {
-          for (let j = 0; j < q.length; j++) {
-            res[i + j] ^= gfMul(p[i], q[j]);
-          }
-        }
-        return res;
-      }
-
-      function rsGeneratorPoly(ecLen) {
-        let g = new Uint8Array([1]);
-        for (let i = 0; i < ecLen; i++) {
-          g = polyMul(g, new Uint8Array([1, EXP[i]]));
-        }
-        return g;
-      }
-
-      function rsEncode(data, ecLen) {
-        const gen = rsGeneratorPoly(ecLen);
-        const rem = new Uint8Array(ecLen);
-        for (let i = 0; i < data.length; i++) {
-          const factor = data[i] ^ rem[0];
-          rem.copyWithin(0, 1);
-          rem[ecLen - 1] = 0;
-          for (let j = 0; j < ecLen; j++) {
-            rem[j] ^= gfMul(gen[j + 1], factor);
-          }
-        }
-        return rem;
-      }
-
-      // Capacitate mod Byte, nivel corecție L pentru versiunile 1..7
-      const SPECS = [
-        null,
-        { ver: 1, size: 21, totalBytes: 26, ecBytes: 7, maxData: 17, align: [] },
-        { ver: 2, size: 25, totalBytes: 44, ecBytes: 10, maxData: 32, align: [6, 18] },
-        { ver: 3, size: 29, totalBytes: 70, ecBytes: 15, maxData: 53, align: [6, 22] },
-        { ver: 4, size: 33, totalBytes: 100, ecBytes: 20, maxData: 78, align: [6, 26] },
-        { ver: 5, size: 37, totalBytes: 134, ecBytes: 26, maxData: 106, align: [6, 30] },
-        { ver: 6, size: 41, totalBytes: 172, ecBytes: 18, blocks: 2, maxData: 134, align: [6, 34] },
-        { ver: 7, size: 45, totalBytes: 196, ecBytes: 20, blocks: 2, maxData: 154, align: [6, 22, 38] }
-      ];
-
-      function toUtf8Bytes(str) {
-        return new TextEncoder().encode(str);
-      }
-
-      function buildCodewords(bytes, spec) {
-        const bits = [];
-        const pushBits = (val, len) => {
-          for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
-        };
-
-        // Mod Byte = 0100
-        pushBits(0b0100, 4);
-        const countLen = spec.ver <= 9 ? 8 : 16;
-        pushBits(bytes.length, countLen);
-        for (const b of bytes) pushBits(b, 8);
-
-        const dataCapacityBytes = spec.totalBytes - spec.ecBytes;
-        const maxBits = dataCapacityBytes * 8;
-        const terminator = Math.min(4, maxBits - bits.length);
-        if (terminator > 0) pushBits(0, terminator);
-        while (bits.length % 8 !== 0) bits.push(0);
-
-        const dataCodewords = [];
-        for (let i = 0; i < bits.length; i += 8) {
-          let byte = 0;
-          for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
-          dataCodewords.push(byte);
-        }
-
-        const pads = [0xec, 0x11];
-        let padIdx = 0;
-        while (dataCodewords.length < dataCapacityBytes) {
-          dataCodewords.push(pads[padIdx % 2]);
-          padIdx++;
-        }
-
-        const numBlocks = spec.blocks || 1;
-        const baseLen = Math.floor(dataCodewords.length / numBlocks);
-        const extra = dataCodewords.length % numBlocks;
-        const ecPerBlock = Math.floor(spec.ecBytes / numBlocks);
-
-        const dBlocks = [];
-        const eBlocks = [];
-        let offset = 0;
-        for (let b = 0; b < numBlocks; b++) {
-          const len = baseLen + (b < extra ? 1 : 0);
-          const slice = new Uint8Array(dataCodewords.slice(offset, offset + len));
-          offset += len;
-          dBlocks.push(slice);
-          eBlocks.push(rsEncode(slice, ecPerBlock));
-        }
-
-        const interleaved = [];
-        const maxD = Math.max(...dBlocks.map(x => x.length));
-        for (let i = 0; i < maxD; i++) {
-          for (const blk of dBlocks) if (i < blk.length) interleaved.push(blk[i]);
-        }
-        for (let i = 0; i < ecPerBlock; i++) {
-          for (const blk of eBlocks) interleaved.push(blk[i]);
-        }
-
-        const finalBits = [];
-        for (const cw of interleaved) {
-          for (let i = 7; i >= 0; i--) finalBits.push((cw >> i) & 1);
-        }
-        const remBits = spec.ver === 2 ? 7 : 0;
-        for (let i = 0; i < remBits; i++) finalBits.push(0);
-        return finalBits;
-      }
-
-      function drawFinder(matrix, reserved, r0, c0, size) {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r, cc = c0 + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
-            const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-            matrix[rr][cc] = (inOuter || inInner) ? 1 : 0;
-            reserved[rr][cc] = true;
-          }
-        }
-      }
-
-      function drawAlignment(matrix, reserved, r, c) {
-        if (reserved[r][c]) return;
-        for (let dr = -2; dr <= 2; dr++) {
-          for (let dc = -2; dc <= 2; dc++) {
-            const isDark = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
-            matrix[r + dr][c + dc] = isDark ? 1 : 0;
-            reserved[r + dr][c + dc] = true;
-          }
-        }
-      }
-
-      function reserveFormatAreas(reserved, size) {
-        for (let i = 0; i < 9; i++) {
-          if (i < size) {
-            reserved[8][i] = true;
-            reserved[i][8] = true;
-          }
-        }
-        for (let i = 0; i < 8; i++) {
-          if (size - 1 - i >= 0) {
-            reserved[8][size - 1 - i] = true;
-            reserved[size - 1 - i][8] = true;
-          }
-        }
-        reserved[size - 8][8] = true;
-      }
-
-      // Format info pentru nivel L (01) și masca 0 (000) -> 01000 -> BCH (15 bits): 0x77c0
-      function placeFormatBits(matrix, size) {
-        const fmt = 0x77c0;
-        const bits = [];
-        for (let i = 14; i >= 0; i--) bits.push((fmt >> i) & 1);
-
-        const coords1 = [
-          [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
-          [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
-        ];
-        for (let i = 0; i < 15; i++) {
-          const [r, c] = coords1[i];
-          matrix[r][c] = bits[i];
-        }
-
-        const coords2 = [
-          [size - 1, 8], [size - 2, 8], [size - 3, 8], [size - 4, 8],
-          [size - 5, 8], [size - 6, 8], [size - 7, 8],
-          [8, size - 8], [8, size - 7], [8, size - 6], [8, size - 5],
-          [8, size - 4], [8, size - 3], [8, size - 2], [8, size - 1]
-        ];
-        for (let i = 0; i < 15; i++) {
-          const [r, c] = coords2[i];
-          matrix[r][c] = bits[i];
-        }
-      }
-
-      function createMatrix(text) {
-        const bytes = toUtf8Bytes(text);
-        let spec = SPECS[SPECS.length - 1];
-        for (let v = 1; v < SPECS.length; v++) {
-          if (bytes.length <= SPECS[v].maxData) {
-            spec = SPECS[v];
-            break;
-          }
-        }
-
-        const size = spec.size;
-        const matrix = Array.from({ length: size }, () => Array(size).fill(0));
-        const reserved = Array.from({ length: size }, () => Array(size).fill(false));
-
-        drawFinder(matrix, reserved, 0, 0, size);
-        drawFinder(matrix, reserved, 0, size - 7, size);
-        drawFinder(matrix, reserved, size - 7, 0, size);
-
-        for (const r of spec.align) {
-          for (const c of spec.align) {
-            drawAlignment(matrix, reserved, r, c);
-          }
-        }
-
-        for (let i = 8; i < size - 8; i++) {
-          if (!reserved[6][i]) { matrix[6][i] = i % 2 === 0 ? 1 : 0; reserved[6][i] = true; }
-          if (!reserved[i][6]) { matrix[i][6] = i % 2 === 0 ? 1 : 0; reserved[i][6] = true; }
-        }
-
-        reserveFormatAreas(reserved, size);
-
-        const dataBits = buildCodewords(bytes, spec);
-        let bitIdx = 0;
-        let dirUp = true;
-
-        for (let col = size - 1; col >= 1; col -= 2) {
-          if (col === 6) col = 5;
-          for (let count = 0; count < size; count++) {
-            const row = dirUp ? (size - 1 - count) : count;
-            for (const c of [col, col - 1]) {
-              if (!reserved[row][c]) {
-                let val = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
-                // Masca 0: (row + col) % 2 === 0
-                if ((row + c) % 2 === 0) val ^= 1;
-                matrix[row][c] = val;
-              }
-            }
-          }
-          dirUp = !dirUp;
-        }
-
-        placeFormatBits(matrix, size);
-        return { matrix, size };
-      }
-
       function renderToCanvas(text, pxSize = 156) {
-        const { matrix, size } = createMatrix(text);
-        const canvas = document.createElement("canvas");
-        canvas.width = pxSize;
-        canvas.height = pxSize;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, pxSize, pxSize);
-
-        const quiet = 2;
-        const cell = pxSize / (size + quiet * 2);
-        ctx.fillStyle = "#10203a";
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            if (matrix[r][c]) {
-              ctx.fillRect(
-                Math.floor((c + quiet) * cell),
-                Math.floor((r + quiet) * cell),
-                Math.ceil(cell),
-                Math.ceil(cell)
-              );
-            }
-          }
-        }
-        return canvas;
+        const img = document.createElement("img");
+        const dim = Math.max(150, pxSize * 2);
+        img.width = pxSize;
+        img.height = pxSize;
+        img.alt = "Cod QR";
+        img.style.display = "block";
+        img.style.width = pxSize + "px";
+        img.style.height = pxSize + "px";
+        img.src =
+          "https://api.qrserver.com/v1/create-qr-code/?size=" +
+          dim + "x" + dim +
+          "&margin=10&data=" +
+          encodeURIComponent(text);
+        return img;
       }
-
       return { renderToCanvas };
     })();
 
@@ -1294,14 +1032,14 @@
       if (loc && loc.startsWith("http")) {
         input.value = loc.split("?")[0];
       } else if (!input.value) {
-        input.value = "https://webmasterupsc.github.io/ia-extracurricular/";
+        input.value = "https://webmasterupsc.github.io/masura-extracurs-X-XII/";
       }
       rebuildAllQRs();
     }
 
     function getProbeUrl(probeKey) {
       let base = document.getElementById("baseUrlInput").value.trim();
-      if (!base) base = "https://webmasterupsc.github.io/ia-extracurricular/";
+      if (!base) base = "https://webmasterupsc.github.io/masura-extracurs-X-XII/";
       if (!base.endsWith("/") && !base.endsWith(".html")) base += "/";
       const sep = base.includes("?") ? "&" : "?";
       return `${base}${sep}proba=${encodeURIComponent(probeKey)}`;
