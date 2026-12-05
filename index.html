@@ -662,7 +662,7 @@
           <span class="kicker">Măsură extracurriculară • Durata: 45 minute</span>
           <h1>Inteligența Artificială: Aliat în învățare sau provocare etică?</h1>
           <p class="lead">
-            Atelier interactiv, dezbatere pe echipe, creație pe poster și evaluare formativă pentru elevii claselor liceale (clasa a X-a „A” — profil real și clasa a XII-a „B” — profil umanist).
+            Atelier interactiv, dezbatere pe echipe, creație pe poster și evaluare formativă pentru elevii de gimnaziu (clasa a VII-a).
           </p>
 
           <div class="meta-grid">
@@ -676,7 +676,7 @@
             </div>
             <div class="meta-item">
               <div class="meta-label">Grupul-țintă</div>
-              <div class="meta-val">Cl. a X-a „A” &amp; a XII-a „B”</div>
+              <div class="meta-val">Gimnaziu • Clasa a VII-a</div>
             </div>
             <div class="meta-item">
               <div class="meta-label">Organizator</div>
@@ -743,7 +743,7 @@
       </div>
 
       <p style="margin-top:0; color:var(--muted);">
-        Fiecare echipă mixtă își scanează codul QR dedicat (sau lucrează pe fișa afișată) pentru a analiza studiul de caz și a completa concluziile pentru dezbaterea în plen.
+        Fiecare echipă de gimnaziu își scanează codul QR dedicat (sau lucrează pe fișa afișată) pentru a analiza studiul de caz și a completa concluziile pentru dezbaterea în plen.
       </p>
 
       <div id="mosaicGrid" class="mosaic-grid"></div>
@@ -764,11 +764,11 @@
         </div>
 
         <div class="poster-rules">
-          <div class="rule-chip"><strong>1. Gândirea proprie:</strong> IA ajută la înțelegere, nu înlocuiește munca intelectuală.</div>
-          <div class="rule-chip"><strong>2. Verificarea surselor:</strong> Informațiile IA se verifică din surse sigure.</div>
-          <div class="rule-chip"><strong>3. Transparență:</strong> Menționăm onest când folosim IA într-un proiect.</div>
-          <div class="rule-chip"><strong>4. Date personale:</strong> Nu introducem date sensibile în aplicații IA.</div>
-          <div class="rule-chip"><strong>5. Respect &amp; discernământ:</strong> Fără deepfake sau conținut dăunător.</div>
+          <div class="rule-chip"><strong>1. Gândirea proprie:</strong> IA ajută la înțelegere, nu înlocuiește munca mea.</div>
+          <div class="rule-chip"><strong>2. Verificarea surselor:</strong> Verific informațiile IA în manuale sau cu profesorul.</div>
+          <div class="rule-chip"><strong>3. Transparență:</strong> Spun sincer când am folosit IA la o temă.</div>
+          <div class="rule-chip"><strong>4. Date personale:</strong> Nu scriu nume, adresă, parole sau date personale în IA.</div>
+          <div class="rule-chip"><strong>5. Respect &amp; discernământ:</strong> Nu fac și nu trimit poze sau glume jignitoare cu IA.</div>
         </div>
       </div>
 
@@ -804,7 +804,7 @@
             <div>
               <h3 style="margin:0 0 8px; color:var(--primary);">A. Mini-Quiz (5 întrebări)</h3>
               <p style="margin:0 0 12px; font-size:0.86rem; color:var(--muted);">
-                Verificarea rapidă a noțiunilor privind halucinațiile IA, utilizarea etică, deepfake, datele personale și competențele umane.
+                Verificarea rapidă a noțiunilor privind greșelile/halucinațiile IA, folosirea corectă la teme, pozele/clipurile trucate, datele personale și calitățile umane.
               </p>
               <button class="btn btn-sm" onclick="checkQuiz()">Verifică răspunsurile</button>
               <span id="quizScoreText" style="margin-left:10px; font-weight:800; color:var(--success);"></span>
@@ -834,7 +834,7 @@
           </div>
 
           <div style="display:grid; gap:8px; margin-top:8px;">
-            <input id="exitName" type="text" placeholder="Numele, prenumele elevului și clasa (ex.: Popescu Ana, cl. a X-a A)" />
+            <input id="exitName" type="text" placeholder="Numele, prenumele elevului și clasa (ex.: Popescu Ana, cl. a VII-a B)" />
             <textarea id="exitLearned" placeholder="1. Un lucru nou și util pe care l-am descoperit astăzi..."></textarea>
             <textarea id="exitRisk" placeholder="2. Un risc sau o capcană a IA de care mă voi feri..."></textarea>
             <textarea id="exitApply" placeholder="3. Cum voi folosi concret IA ca aliat etic la școală..."></textarea>
@@ -851,7 +851,7 @@
 
   <div class="student-only">
     <div style="background:var(--primary); color:#fff; padding:12px 16px; display:flex; align-items:center; justify-content:space-between;">
-      <strong style="font-size:0.92rem;">IP LT „Petru Rareș” • Mod Telefon Elev</strong>
+      <strong style="font-size:0.92rem;">IP LT „Petru Rareș” • Mod Telefon Elev (Clasa a VII-a)</strong>
       <button class="btn btn-sm btn-gold" onclick="exitStudentMode()">Înapoi la Pagina Principală</button>
     </div>
     <div id="studentViewBody" class="container" style="max-width:680px;"></div>
@@ -891,7 +891,7 @@
     })();
 
     /* =====================================================================
-       DATELE ACTIVITĂȚII EXTRACURRICULARE (45 MINUTE)
+       DATELE ACTIVITĂȚII EXTRACURRICULARE — CLASA A VII-A (45 MINUTE)
        ===================================================================== */
     const CHALLENGES = [
       {
@@ -906,14 +906,14 @@
         domain: "2. Istorie / Știri",
         quote: "„În anul 1543, domnitorul Petru Rareș a inaugurat la Cetatea Soroca primul observator astronomic din Europa de Est, dotat cu lentile aduse din Veneția.”",
         answer: "IA",
-        note: "Generat de IA („Halucinație”) — afirmație complet falsă, formulată convingător."
+        note: "Generat de IA („Halucinație”) — informație complet falsă, formulată convingător."
       },
       {
         id: "c3",
-        domain: "3. Informatică (Algoritmi)",
-        quote: "Verificarea primalității în O(√n) prin testarea divizorilor impari până la √n, însoțită de comentarii pas cu pas.",
+        domain: "3. Informatică (Algoritmi simpli)",
+        quote: "Algoritm de clasa a VII-a: citește un număr întreg n; dacă n % 2 = 0, afișează „Număr par”, altfel afișează „Număr impar”, cu explicație pas cu pas pentru începători.",
         answer: "IA",
-        note: "IA generează rapid cod standard, însă elevul trebuie să îi verifice logica și cazurile limită."
+        note: "Generat de IA — un exemplu simplu de algoritm (verificarea parității), dar elevul trebuie să verifice condiția și să testeze numere."
       },
       {
         id: "c4",
@@ -927,89 +927,89 @@
     const MOSAIC_GROUPS = [
       {
         id: "g1",
-        tag: "GRUPUL 1 • REAL / STEM",
-        title: "IA în știință, matematică și programare",
-        caseStudy: "Mihai (cl. a X-a) copiază tema de programare și o ecuație în IA, trimite soluția fără să o înțeleagă, iar la lecție nu poate modifica o condiție din cod.",
+        tag: "GRUPUL 1 • INFORMATICĂ & LOGICĂ",
+        title: "IA la teme și algoritmi simpli",
+        caseStudy: "Matei (clasa a VII-a) are de scris un algoritm simplu care verifică dacă un număr este par sau impar. El copiază cerința în IA, ia răspunsul fără să îl citească și nu știe să explice ce înseamnă restul împărțirii la 2.",
         tasks: [
-          "2 avantaje reale ale IA ca „tutor personal” la Matematică / Informatică.",
-          "2 riscuri ale copierii mecanice asupra gândirii algoritmice.",
-          "Un prompt inteligent pe care Mihai ar fi trebuit să îl formuleze."
+          "2 moduri în care IA poate ajuta la înțelegerea unui algoritm sau a unei lecții.",
+          "2 riscuri dacă doar copiem răspunsul fără să gândim singuri.",
+          "O întrebare simplă pe care Matei o poate pune IA ca să înțeleagă pas cu pas."
         ]
       },
       {
         id: "g2",
-        tag: "GRUPUL 2 • UMANIST",
-        title: "IA în artă, istorie, media și comunicare",
-        caseStudy: "Pe rețelele sociale circulă un clip deepfake cu vocea și chipul unei personalități publice care promovează o știre falsă, distribuit rapid fără verificare.",
+        tag: "GRUPUL 2 • LIMBĂ, ISTORIE & IMAGINI",
+        title: "Adevăr, glume și imagini trucate (deepfake)",
+        caseStudy: "Pe o rețea socială apare o poză sau un clip editat cu IA în care pare că un coleg sau o persoană cunoscută spune ceva ce nu s-a întâmplat, iar colegii îl dau mai departe.",
         tasks: [
-          "Oportunități ale IA în domeniile umaniste (traduceri, restaurare, ilustrație).",
-          "Cum recunoaștem un deepfake sau o știre falsă?",
-          "Impactul manipulării asupra opiniei publice și culturii."
+          "Cum ne poate ajuta IA la desene, povești sau traduceri?",
+          "Cum ne dăm seama că o imagine sau o știre poate fi falsă?",
+          "De ce este important să verificăm înainte să distribuim mai departe?"
         ]
       },
       {
         id: "g3",
-        tag: "GRUPUL 3 • ETICĂ & DATE",
-        title: "Integritate academică și siguranța datelor",
-        caseStudy: "Elena predă un referat la Istorie cu 3 cărți inventate de IA în bibliografie și introduce în chatbot date personale și datele colegilor.",
+        tag: "GRUPUL 3 • REGULI & SIGURANȚĂ",
+        title: "Greșelile IA (halucinații) și datele personale",
+        caseStudy: "Ioana folosește un chatbot IA pentru un referat și scrie acolo numele ei, clasa, adresa și o informație inventată de IA care pare adevărată.",
         tasks: [
-          "Ce sunt „halucinațiile” IA și de ce verificarea surselor este obligatorie?",
-          "Limita dintre asistarea cu IA și plagiat; cum cităm corect IA?",
-          "Ce date personale nu trebuie introduse NICIODATĂ într-un chatbot?"
+          "Ce înseamnă când IA „inventează” un răspuns greșit (halucinație)?",
+          "Ce date personale nu trebuie scrise niciodată într-o aplicație IA?",
+          "Cum putem verifica dacă o informație este corectă?"
         ]
       },
       {
         id: "g4",
-        tag: "GRUPUL 4 • VIITORUL MUNCII",
-        title: "Profesiile și competențele umane de neînlocuit",
-        caseStudy: "O companie automatizează sarcinile repetitive prin IA, dar caută tineri capabili să coordoneze echipe, să ia decizii etice și să rezolve situații neprevăzute.",
+        tag: "GRUPUL 4 • VIITORUL NOSTRU",
+        title: "Ce știe să facă omul și nu poate face IA",
+        caseStudy: "Calculatoarele și programele IA lucrează tot mai repede, dar în școală și în viață este nevoie de prietenie, bun-simț, curiozitate și decizii corecte.",
         tasks: [
-          "3 domenii/profesii transformate profund de IA în următorii ani.",
-          "Cel puțin 4 calități exclusiv umane (empatie, gândire critică, etică etc.).",
-          "Abilitățile pe care un licean trebuie să le cultive astăzi."
+          "2 lucruri la care IA este rapidă, dar are nevoie de ajutorul omului.",
+          "3 calități omenești importante (prietenia, empatia, curajul de a întreba, responsabilitatea).",
+          "Ce obicei bun putem păstra fiecare la orele de clasă?"
         ]
       }
     ];
 
     const QUIZ_ITEMS = [
       {
-        q: "1. Ce reprezintă o „halucinație” a Inteligenței Artificiale?",
+        q: "1. Ce înseamnă când IA oferă o informație inventată, dar formulată convingător?",
         opts: [
-          "A) O defecțiune fizică a ecranului",
-          "B) O informație falsă sau inventată, prezentată convingător ca adevărată",
+          "A) O defecțiune la tastatură",
+          "B) O „halucinație” / greșeală a IA care trebuie verificată",
           "C) Un virus informatic"
         ],
         correct: 1
       },
       {
-        q: "2. Care este utilizarea corectă a IA la tema de Informatică?",
+        q: "2. Cum folosim corect IA când avem de rezolvat un exercițiu sau un algoritm?",
         opts: [
-          "A) Să îți explice logica unei erori dintr-un program pe care îl înțelegi",
-          "B) Să copiezi codul fără să îl rulezi sau să îl analizezi",
-          "C) Să îi introduci parolele personale"
+          "A) Îi cerem să ne explice pas cu pas logica, apoi rezolvăm și verificăm noi",
+          "B) Copiem fără să citim și fără să înțelegem",
+          "C) Îi scriem parolele conturilor noastre"
         ],
         correct: 0
       },
       {
-        q: "3. Ce tehnologie falsifică chipul sau vocea unei persoane într-un clip?",
-        opts: ["A) Cloud Computing", "B) Deepfake", "C) Bluetooth"],
-        correct: 1
+        q: "3. Cum numim o imagine, voce sau filmare modificată artificial pentru a părea reală?",
+        opts: ["A) Deepfake / conținut trucat", "B) Tastatură", "C) Fișier text"],
+        correct: 0
       },
       {
-        q: "4. Ce date NU trebuie introduse într-un chatbot IA public?",
+        q: "4. Ce NU trebuie să scriem într-un chatbot IA public?",
         opts: [
-          "A) Întrebări de cultură generală",
-          "B) Date personale (IDNP, adresă, parole, date medicale)",
-          "C) Cerințe de explicare a unui concept"
+          "A) O întrebare despre o regulă de joc sau o lecție",
+          "B) Date personale (adresă, număr de telefon, parole, date sensibile)",
+          "C) O cerere de exemplu simplu"
         ],
         correct: 1
       },
       {
-        q: "5. Ce rămâne exclusiv uman și de neînlocuit de către IA?",
+        q: "5. Ce rămâne mereu important și specific omului?",
         opts: [
-          "A) Calculul aritmetic rapid",
-          "B) Empatia, conștiința morală și asumarea responsabilității",
-          "C) Sortarea unei liste"
+          "A) Doar viteza de tastare",
+          "B) Empatia, bunul-simț și asumarea faptelor",
+          "C) Copierea fără gândire"
         ],
         correct: 1
       }
@@ -1103,12 +1103,16 @@
     function voteChallenge(id, choice) {
       userVotes[id] = choice;
       const item = CHALLENGES.find(x => x.id === id);
-      document.getElementById(`btn-${id}-Om`).classList.toggle("selected", choice === "Om");
-      document.getElementById(`btn-${id}-IA`).classList.toggle("selected", choice === "IA");
+      const omBtn = document.getElementById(`btn-${id}-Om`);
+      const iaBtn = document.getElementById(`btn-${id}-IA`);
       const fb = document.getElementById(`fb-${id}`);
-      const ok = choice === item.answer;
-      fb.innerHTML = `<strong>${ok ? "Corect!" : "Observație:"}</strong> ${item.note}`;
-      fb.classList.add("show");
+      if (omBtn) omBtn.classList.toggle("selected", choice === "Om");
+      if (iaBtn) iaBtn.classList.toggle("selected", choice === "IA");
+      if (fb) {
+        const ok = choice === item.answer;
+        fb.innerHTML = `<strong>${ok ? "Corect!" : "Observație:"}</strong> ${item.note}`;
+        fb.classList.add("show");
+      }
     }
 
     /* =====================================================================
@@ -1313,6 +1317,20 @@
       document.body.classList.toggle("dark");
     }
 
+    function voteMobileChallenge(id, choice) {
+      const item = CHALLENGES.find(x => x.id === id);
+      const omBtn = document.getElementById(`mbtn-${id}-Om`);
+      const iaBtn = document.getElementById(`mbtn-${id}-IA`);
+      const fb = document.getElementById(`mfb-${id}`);
+      if (omBtn) omBtn.classList.toggle("selected", choice === "Om");
+      if (iaBtn) iaBtn.classList.toggle("selected", choice === "IA");
+      if (fb) {
+        const ok = choice === item.answer;
+        fb.innerHTML = `<strong>${ok ? "Corect!" : "Răspuns (" + item.answer + "):"}</strong> ${item.note}`;
+        fb.classList.add("show");
+      }
+    }
+
     function openStudentPreview(probe) {
       document.body.classList.add("student-mode");
       const holder = document.getElementById("studentViewBody");
@@ -1321,13 +1339,21 @@
         holder.innerHTML = `
           <div class="section">
             <h2 class="section-title">Jocul „Om sau IA?”</h2>
-            <p style="color:var(--muted);">Alege varianta și verifică explicația.</p>
+            <p style="color:var(--muted);">Alege „Om” sau „IA” pentru a vedea explicația.</p>
             <div class="challenge-grid">
               ${CHALLENGES.map(c => `
                 <div class="challenge-card">
-                  <div style="font-weight:800; color:var(--primary);">${c.domain}</div>
-                  <div class="quote-box">${c.quote}</div>
-                  <div class="feedback-box show"><strong>Răspuns (${c.answer}):</strong> ${c.note}</div>
+                  <div>
+                    <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">${c.domain}</div>
+                    <div class="quote-box">${c.quote}</div>
+                  </div>
+                  <div>
+                    <div class="vote-row">
+                      <button class="vote-btn" id="mbtn-${c.id}-Om" onclick="voteMobileChallenge('${c.id}', 'Om')">Om</button>
+                      <button class="vote-btn" id="mbtn-${c.id}-IA" onclick="voteMobileChallenge('${c.id}', 'IA')">IA</button>
+                    </div>
+                    <div class="feedback-box" id="mfb-${c.id}" style="margin-top:8px;"></div>
+                  </div>
                 </div>
               `).join("")}
             </div>
@@ -1366,7 +1392,7 @@
           <div class="section">
             <h2 class="section-title">Biletul de ieșire</h2>
             <div style="display:grid; gap:10px;">
-              <input type="text" placeholder="Numele, prenumele și clasa" />
+              <input type="text" placeholder="Numele, prenumele și clasa (ex.: cl. a VII-a)" />
               <textarea placeholder="1. Un lucru nou și util pe care l-am descoperit astăzi..."></textarea>
               <textarea placeholder="2. Un risc sau o capcană a IA de care mă voi feri..."></textarea>
               <textarea placeholder="3. Cum voi folosi concret IA ca aliat etic la școală..."></textarea>
